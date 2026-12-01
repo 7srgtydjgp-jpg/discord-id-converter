@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Discord ID Converter</title>
+
+<style>
+
+body {
+
+  background: #232428;
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  padding: 25px;
+
+}
+
+.container {
+
+  max-width: 450px;
+
+  margin: 50px auto;
+
+  background: #313338;
+
+  padding: 25px;
+
+  border-radius: 16px;
+
+}
+
+input {
+
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding: 14px;
+
+  border-radius: 8px;
+
+  border: none;
+
+  margin: 12px 0;
+
+}
+
+button {
+
+  padding: 13px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #5865F2;
+
+  color: white;
+
+  margin: 5px 0;
+
+}
+
+.result {
+
+  background: #232428;
+
+  padding: 15px;
+
+  border-radius: 8px;
+
+  overflow-wrap: anywhere;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Discord ID Converter</h1>
+
+<p>数字を英語に変換</p>
+
+<input id="userId" placeholder="Discord User ID"
+
+inputmode="numeric">
+
+<button onclick="convert()">Convert</button>
+
+<h3>Result</h3>
+
+<div class="result" id="result">Result will appear here</div>
+
+<button onclick="copyResult()">Copy Result</button>
+
+<button onclick="resetTool()">Reset</button>
+
+</div>
+
+<script>
+
+const words = [
+
+"zero","one","two","three","four",
+
+"five","six","seven","eight","nine"
+
+];
+
+function convert() {
+
+const id = document.getElementById("userId").value.trim();
+
+const result = document.getElementById("result");
+
+if (!/^\d+$/.test(id)) {
+
+result.textContent = "Numbers only";
+
+return;
+
+}
+
+result.textContent = [...id]
+
+.map(d => words[Number(d)])
+
+.join(" ");
+
+}
+
+async function copyResult() {
+
+const text = document.getElementById("result").textContent;
+
+try {
+
+await navigator.clipboard.writeText(text);
+
+alert("Copied!");
+
+} catch {
+
+alert("Copy failed");
+
+}
+
+}
+
+function resetTool() {
+
+document.getElementById("userId").value = "";
+
+document.getElementById("result").textContent =
+
+"Result will appear here";
+
+}
+
+</script>
+
+</body>
+
+</html>
